@@ -49,8 +49,19 @@ order by hire_date asc;
 -- menudb로 복귀
 use menudb;
 
+-- # 기준으로 삼은 컬럼이 여러 개 존재하면 그룹화된 정렬이 수행
+-- # 메뉴 테이블에서
+-- # 메뉴명, 카테고리코드, 가격을 조회
+-- # 단, 카테고리 코드 오름차순, 가격 내림차순으로 조회
+-- #  1) 카테고리 코드로 오름차순 정렬을 먼저 수행
+-- #  2) 같은 카테고리 코드를 지닌 행들끼리 붙어있게됨
+-- #  3) 같은 카테고리 코드를 지닌 행 내에서 가격 내림차순 정렬 수행
 
-
+select menu_name, category_code, menu_price
+from tbl_menu
+order by 
+    category_code asc,
+    menu_price desc;
 
 
 
