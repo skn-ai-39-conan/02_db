@@ -46,6 +46,9 @@ select emp_name, hire_date
 from employee
 order by hire_date asc;
 
+-- menudb로 복귀
+use menudb;
+
 
 
 
