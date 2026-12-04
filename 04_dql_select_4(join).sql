@@ -82,18 +82,71 @@ where
 order by 
     A.menu_price asc;
 
+-- ## right outer join ##
+-- # join 구문 기준 오른쪽에 작성된 테이블의 모든 행이
+-- # relation에 포함되게 하기
+
+-- inner join -> 21행
+select *
+from
+    tbl_menu A inner Join tbl_category B
+    on (A.category_code = B.category_code);
 
 
+-- right [outer] join
+-- [outer] == 생략 가능
+select *
+from
+    tbl_menu A right Join tbl_category B
+    on (A.category_code = B.category_code)
+order by
+    menu_code asc;
+
+-- ## left outer join ##
+-- # join 구문 기준 왼쪽에 작성된 테이블의 모든 행이
+-- # relation에 포함되게 하기
+use employeedb;
+
+select emp_id, emp_name, dept_code 
+from employee;
+
+select dept_id, dept_title
+from department;
 
 
+-- employee inner join department
+select
+    e.emp_id
+    , e.emp_name
+    , e.dept_code
+    , d.dept_id
+    , d.dept_title
+from
+    employee e join department d -- join == inner join
+    on e.dept_code = d.dept_id;
+
+-- employee left [outer] join department
+select
+    e.emp_id
+    , e.emp_name
+    , e.dept_code
+    , d.dept_id
+    , d.dept_title
+from
+    employee e left join department d
+    on e.dept_code = d.dept_id;
 
 
-
-
-
-
-
-
+-- employee right [outer] join department
+select
+    e.emp_id
+    , e.emp_name
+    , e.dept_code
+    , d.dept_id
+    , d.dept_title
+from
+    employee e right join department d
+    on e.dept_code = d.dept_id; -- 21 + 3행 (D3, D4, D7 포함)
 
 
 
