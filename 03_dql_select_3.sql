@@ -54,6 +54,156 @@ from tbl_menu
 where menu_price >= 13000
 order by menu_price desc;
 
+-- 메뉴 테이블에서 카테고리 코드가 10인 메뉴만 조회
+-- - 컬럼 카테고리 코드, 메뉴명, 가격
+-- - 메뉴명 오름차순 정렬
+
+/*3*/select category_code, menu_name, menu_price
+/*1*/from tbl_menu
+/*2*/where category_code = 10
+/*4*/order by menu_name asc;
+
+
+-- # 메뉴 테이블에서 가격이 10,000원 이상, 20,000원 이하인
+-- # 메뉴의 메뉴명, 가격, 카테고리 코드를
+-- # 가격 내림차순으로 조회
+
+-- (x) 10000 <= menu_price <= 20000  (파이썬만 가능)
+select 
+    menu_name,
+    menu_price,
+    category_code
+from tbl_menu
+-- where menu_price >= 10000 and menu_price <= 20000
+
+-- 10000원 이상 20000원 이하
+where menu_price BETWEEN 10000 and 20000
+order by menu_price desc; --7행 조회
+
+-- 지금 조회되지 않은 14개의 행 == 반대 조건
+-- -> 10000원 미만, 20000원 초과
+
+select 
+    menu_name,
+    menu_price,
+    category_code
+from tbl_menu
+where menu_price not BETWEEN 10000 and 20000
+order by menu_price desc;
+
+
+-- # 메뉴 테이블에서
+-- # 카테고리 코드가 4,6,10 인 메뉴의
+-- # 메뉴명, 카테고리 코드 조회
+-- # 정렬: 카테고리 코드 오름차순
+
+select menu_name, category_code
+from tbl_menu
+  -- category_code = 4 
+  -- or category_code = 6
+  -- or category_code = 10
+where category_code in (4, 6, 10)
+  -- in (a,b,c,...) -> (a,b,c,..) 중 일치하는 값이 있으면 true
+order by category_code asc;
+
+-- not in : () 내 값 빼고 나머지
+
+select menu_name, category_code
+from tbl_menu
+where category_code not in (4, 6, 10)
+order by category_code asc;
+
+/*
+# like
+# - 문자열 패턴 검사 연산자
+# - 패턴을 나타내는 기호(와일드카드)로 %, _ 를 사용한다
+# '%' : 포함, 0개 이상
+# '_' : 문자 1개(한 칸)
+*/
+
+-- 메뉴명이 '아' 로 시작하는 행만 조회
+select menu_name
+from tbl_menu
+where menu_name like '아%';
+
+-- 메뉴명이 '밥' 로 시작하는 행만 조회
+select menu_name
+from tbl_menu
+where menu_name like '%밥';
+
+-- 메뉴명에 '마늘'이 포함되는 행만 조회
+select menu_name
+from tbl_menu
+where menu_name like '%마늘%';
+
+-- 메뉴명이 다섯글자인 행만 조회
+select menu_name
+from tbl_menu
+where menu_name like '_____';
+
+-- ===========================================
+-- [NULL]
+-- # DB에서 NULL == 저장된 데이터가 없다
+-- # 비교 연산 '=' : 비교하는 두 값(data)이 같으면 True
+-- # 카테고리 테이블에서 ref_category_code가 null인 행 조회
+
+-- 컬럼 값을 얻어와서 null인지 비교 --> 성립 안됨
+-- -> 꺼내올 값이 존재하지 않음
+select * from tbl_category where ref_category_code = NULL;
+
+-- 컬럼이 비어있는지 확인
+select * from tbl_category where ref_category_code is null;
+
+select * from tbl_category where ref_category_code is not NULL;
+
+-- 컬럼명 == null 
+-- 컬럼명 is null 
+-- 컬럼명 is not null
+
+
+-- ===========================================
+
+/*
+# [limit]
+# - 조회 결과(ResultSet)에서 지정된 크기만큼의 행만 조회
+# limit n  : 0번 인덱스(1행) 부터 n행 만큼 조회
+# limit offset, n : offset행 만큼 건너뛰고 n행 만큼 조회
+*/
+
+
+select * from tbl_menu; -- 21행
+
+select * from tbl_menu limit 5; -- 앞에 5행만 조회
+
+-- limit offset, n: offser 만큼 행을 건너뛰고 n 만큼 조회
+select * from tbl_menu limit 0, 5;
+
+select * from tbl_menu limit 5, 10;
+
+select * from tbl_menu limit 20, 10;
+-- 초과된 나머지는 무시
+
+-- [페이징 처리 시 limit를 사용]
+
+-- 메뉴 테이블을 이용해서 메뉴판을 만든다고 하였을 때
+-- 한 페이지당 메뉴 4개씩만 조회
+-- 순서는 메뉴코드 역순
+
+-- 1페이지 == 0행 건너뛰고 4개
+select * from tbl_menu
+order by menu_code desc
+limit 0, 4;
+
+-- 2페이지 == 앞선 1페이지 분량(4) 만큼 건너뛰고 4개
+select * from tbl_menu
+order by menu_code desc
+limit 4, 4;
+
+-- 2페이지 == 앞선 2페이지 분량(8) 만큼 건너뛰고 4개
+select * from tbl_menu
+order by menu_code desc
+limit 8, 4;
+
 
 
 
