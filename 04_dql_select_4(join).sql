@@ -231,6 +231,39 @@ from
     on d.location_id = l.local_code;
 
 
+-- join 순서가 중요하다!
+
+select
+    *
+from
+    employee e
+    join department d
+    on e.dept_code = d.dept_id
+    join location l
+    on d.location_id = l.local_code;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
