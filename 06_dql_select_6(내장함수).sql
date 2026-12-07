@@ -219,13 +219,6 @@ select
 from
     tbl_menu;
 
-select
-    menu_name,
-    menu_price,
-    if(menu_price < 10000, '싼', '비싼') price_clf
-from
-    tbl_menu;
-
 
 
 
