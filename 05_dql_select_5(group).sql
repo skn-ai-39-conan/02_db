@@ -243,6 +243,21 @@ order by
 
 
 
+select
+    ref_category_code,
+    count(*)
+from 
+    tbl_category
+where
+    ref_category_code is not null
+group by
+    ref_category_code
+having
+    count(*) >= 3
+order by
+    ref_category_code asc
+limit 1;    
+
 
 
 
