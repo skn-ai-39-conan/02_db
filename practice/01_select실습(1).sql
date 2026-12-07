@@ -79,6 +79,18 @@ where tb.category_code not in (8, 9, 10)
 
 use employeedb;
 
+select * from department;
+select * from employee;
+
+select
+    emp_id,
+    emp_name,
+    dept_code
+from 
+    employee
+where
+    dept_code is null
+order by emp_id desc;
 
 
 

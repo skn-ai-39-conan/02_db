@@ -150,7 +150,85 @@ from
 
 
 
+-- cross join(카테시안곱, 곱집합)
 
+/* count(*) : 조회된 행의 개수 반환하는 함수 */
+select count(*) from tbl_menu; -- 21행
+select count(*) from tbl_category; -- 12행
+
+select * 
+from tbl_menu cross join tbl_category; -- 21 * 12 = 252행
+
+/*
+# self join
+# - 하나의 테이블에서
+#   한 행이 다른 행을 참조하는 관계가 있는 경우
+#   같은 테이블 끼리 조인하는 것
+# [tip] 똑같은 테이블이 2개 있다고 생각하면 쉬움
+*/
+select * from tbl_category;
+
+select
+    a.category_code,
+    a.category_name,
+    b.category_name "상위 카테고리"
+from 
+    tbl_category a
+    join tbl_category b
+    on a.ref_category_code = b.category_code;
+
+-- 상위 카테고리가 '식사'인 카테고리만 조회하기
+
+select
+    a.category_code,
+    a.category_name,
+    b.category_name "상위 카테고리"
+from 
+    tbl_category a
+    join tbl_category b
+    on a.ref_category_code = b.category_code
+where
+    b.category_name = '식사';
+
+
+-- employeedb로 사용 변경
+use employeedb;
+
+
+-- 사번, 이름 , 사수 사번, 사수 이름 조회 (self join)
+-- 단, 사수가 없는 사람도 조회 결과에 포함
+select 
+    emp.emp_id "사번",
+    emp.emp_name "이름",
+    emp.manager_id "사수 사번",
+    mng.EMP_NAME "사수 이름"
+from
+    employee emp
+    left join employee mng
+    on emp.MANAGER_ID = mng.emp_id;
+
+
+/*
+# multiple join(다중 조인)
+# - 3개 이상의 테이블을 조인하는 것
+# - join 순서가 매우 중요함
+# 예시) a join b join c
+#  ->  (a+b) join c
+#  ->  (a+b+c)
+*/
+
+select * from employee;
+select * from department;
+select * from location;
+
+select
+    *
+from
+    employee e
+    join department d
+    on e.dept_code = d.dept_id
+    join location l
+    on d.location_id = l.local_code;
 
 
 
